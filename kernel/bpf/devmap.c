@@ -196,14 +196,6 @@ static struct bpf_map *dev_map_alloc(union bpf_attr *attr)
 		return ERR_PTR(err);
 	}
 
-	if (attr->map_type == BPF_MAP_TYPE_DEVMAP_HASH) {
-		dtab->dev_index_head = dev_map_create_hash(dtab->n_buckets);
-		if (!dtab->dev_index_head)
-			goto free_map_area;
-
-		spin_lock_init(&dtab->index_lock);
-	}
-
 	spin_lock(&dev_map_lock);
 	list_add_tail_rcu(&dtab->list, &dev_map_list);
 	spin_unlock(&dev_map_lock);
